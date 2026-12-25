@@ -1,0 +1,640 @@
+{
+    "welcome": {
+        "intents": ["GuildMembers"],
+        "rights": ["ViewChannel", "SendMessages"],
+        "fields": {
+            "room": { "kind": "room", "default": "" },
+            "text": { "kind": "long", "max": 1500, "default": "Welcome {user} to {server}! You are member number {count}.", "names": ["user", "name", "server", "count"] },
+            "card": { "kind": "switch", "default": false, "needs": { "rights": ["EmbedLinks"] } },
+            "title": { "kind": "text", "max": 100, "default": "Welcome", "when": "card" },
+            "colour": { "kind": "colour", "default": "#a03058", "when": "card" },
+            "role": { "kind": "role", "default": "", "needs": { "rights": ["AssignRoles"] } },
+            "goodbye": { "kind": "switch", "default": false },
+            "goodbye_room": { "kind": "room", "default": "", "when": "goodbye" },
+            "goodbye_text": { "kind": "long", "max": 1500, "default": "{name} has left {server}.", "names": ["name", "server", "count"], "when": "goodbye" }
+        }
+    },
+    "moderation": {
+        "rights": ["ViewChannel", "ReadMessageHistory", "ModerateMembers", "KickMembers", "BanMembers", "ManageMessages"],
+        "commands": ["warn", "warnings", "unwarn", "mute", "unmute", "kick", "ban", "unban", "clear"],
+        "fields": {
+            "log": { "kind": "room", "default": "", "needs": { "rights": ["SendMessages", "EmbedLinks"] } },
+            "mute_after": { "kind": "number", "min": 0, "max": 50, "default": 3 },
+            "mute_minutes": { "kind": "number", "min": 1, "max": 40320, "default": 60 }
+        }
+    },
+    "tickets": {
+        "rights": ["ViewChannel", "ReadMessageHistory", "SendMessages", "EmbedLinks", "ManageChannels", "ManagePermissions"],
+        "commands": ["ticket-panel"],
+        "fields": {
+            "title": { "kind": "text", "max": 100, "default": "Need help?" },
+            "text": { "kind": "long", "max": 1500, "default": "Press the button and tell us what it is about. Only you and the team see the channel that opens." },
+            "button": { "kind": "text", "max": 80, "default": "Open a ticket" },
+            "question": { "kind": "text", "max": 45, "default": "What is it about?" },
+            "hello": { "kind": "long", "max": 900, "default": "Hello {user}, the team will answer here.", "names": ["user", "name", "server", "number"] },
+            "team": { "kind": "role", "any": true, "default": "", "needs": { "rights": ["MentionRoles"] } },
+            "group": { "kind": "group", "default": "" },
+            "most": { "kind": "number", "min": 1, "max": 5, "default": 1 },
+            "log": { "kind": "room", "default": "" },
+            "transcript": { "kind": "switch", "default": false, "needs": { "intents": ["MessageContent"], "rights": ["AttachFiles"] } }
+        }
+    },
+    "roles": {
+        "rights": ["ViewChannel", "SendMessages", "EmbedLinks", "AssignRoles"],
+        "commands": ["role-panel"],
+        "fields": {
+            "panels": {
+                "kind": "list", "max": 25, "default": [], "id": true,
+                "fields": {
+                    "name": { "kind": "text", "max": 60, "default": "", "must": true },
+                    "title": { "kind": "text", "max": 100, "default": "" },
+                    "text": { "kind": "long", "max": 1000, "default": "" },
+                    "look": { "kind": "choice", "choices": ["buttons", "menu"], "default": "buttons" },
+                    "one": { "kind": "switch", "default": false },
+                    "roles": {
+                        "kind": "list", "max": 25, "default": [], "must": true,
+                        "fields": {
+                            "role": { "kind": "role", "default": "", "must": true },
+                            "label": { "kind": "text", "max": 80, "default": "" },
+                            "emoji": { "kind": "text", "max": 32, "default": "" }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "polls": {
+        "rights": ["ViewChannel", "SendMessages", "EmbedLinks", "CreatePolls"],
+        "commands": ["poll"],
+        "fields": {
+            "hours": { "kind": "choice", "choices": [1, 4, 8, 24, 72, 168, 336], "default": 24 },
+            "managers_only": { "kind": "switch", "default": false }
+        }
+    },
+    "giveaways": {
+        "rights": ["ViewChannel", "ReadMessageHistory", "SendMessages", "EmbedLinks"],
+        "commands": ["giveaway"],
+        "fields": { "role": { "kind": "role", "any": true, "default": "" } }
+    },
+    "levels": {
+        "rights": ["ViewChannel", "SendMessages", "EmbedLinks"],
+        "commands": ["rank", "top"],
+        "fields": {
+            "least": { "kind": "number", "min": 1, "max": 1000, "default": 15 },
+            "most": { "kind": "number", "min": 1, "max": 1000, "default": 25 },
+            "pause": { "kind": "number", "min": 5, "max": 3600, "default": 60 },
+            "say": { "kind": "choice", "choices": ["here", "room", "off"], "default": "here" },
+            "room": { "kind": "room", "default": "", "when": "say:room" },
+            "text": { "kind": "long", "max": 1000, "default": "{user} is now level {level}.", "names": ["user", "name", "level", "server"] },
+            "quiet": { "kind": "rooms", "max": 50, "default": [] },
+            "rewards": {
+                "kind": "list", "max": 25, "default": [], "needs": { "rights": ["AssignRoles"] },
+                "fields": { "level": { "kind": "number", "min": 1, "max": 500, "default": 5 }, "role": { "kind": "role", "default": "", "must": true } }
+            }
+        }
+    },
+    "reminders": {
+        "rights": ["ViewChannel", "SendMessages"],
+        "commands": ["remind"],
+        "fields": { "most": { "kind": "number", "min": 1, "max": 100, "default": 25 } }
+    },
+    "faq": {
+        "rights": ["ViewChannel", "SendMessages", "EmbedLinks"],
+        "commands": ["faq"],
+        "fields": {
+            "entries": {
+                "kind": "list", "max": 100, "default": [],
+                "fields": {
+                    "question": { "kind": "text", "max": 100, "default": "", "must": true },
+                    "answer": { "kind": "long", "max": 2000, "default": "", "must": true },
+                    "words": { "kind": "words", "max": 20, "default": [] }
+                }
+            },
+            "listen": { "kind": "switch", "default": false, "needs": { "intents": ["MessageContent"] } },
+            "pause": { "kind": "number", "min": 0, "max": 86400, "default": 60, "when": "listen" }
+        }
+    },
+    "servers": {
+        "rights": ["ViewChannel", "SendMessages", "EmbedLinks", "ReadMessageHistory"],
+        "commands": ["servers"],
+        "fields": {
+            "servers": {
+                "kind": "list", "max": 10, "default": [],
+                "fields": {
+                    "name": { "kind": "text", "max": 100, "default": "", "must": true },
+                    "kind": { "kind": "choice", "choices": ["minecraft", "source"], "default": "minecraft" },
+                    "address": { "kind": "text", "max": 260, "default": "", "must": true }
+                }
+            },
+            "room": { "kind": "room", "default": "" },
+            "minutes": { "kind": "number", "min": 1, "max": 1440, "default": 5, "when": "room" }
+        }
+    },
+    "feeds": {
+        "rights": ["ViewChannel", "SendMessages", "EmbedLinks"],
+        "fields": {
+            "feeds": {
+                "kind": "list", "max": 25, "default": [],
+                "fields": {
+                    "url": { "kind": "url", "max": 500, "default": "", "must": true },
+                    "room": { "kind": "room", "default": "", "must": true },
+                    "text": { "kind": "text", "max": 300, "default": "", "names": ["title"] }
+                }
+            },
+            "minutes": { "kind": "number", "min": 5, "max": 1440, "default": 15 }
+        }
+    },
+    "own": {
+        "hidden": true,
+        "rights": [
+            "ViewChannel",
+            "SendMessages",
+            "EmbedLinks"
+        ],
+        "fields": {
+            "messages": {
+                "kind": "list",
+                "max": 50,
+                "default": [],
+                "id": true,
+                "fields": {
+                    "name": {
+                        "kind": "text",
+                        "max": 60,
+                        "default": "",
+                        "must": true
+                    },
+                    "content": {
+                        "kind": "long",
+                        "max": 2000,
+                        "default": "",
+                        "names": [
+                            "user",
+                            "name",
+                            "server",
+                            "count"
+                        ]
+                    },
+                    "embeds": {
+                        "kind": "list",
+                        "max": 5,
+                        "default": [],
+                        "fields": {
+                            "title": {
+                                "kind": "text",
+                                "max": 256,
+                                "default": ""
+                            },
+                            "text": {
+                                "kind": "long",
+                                "max": 2000,
+                                "default": "",
+                                "names": [
+                                    "user",
+                                    "name",
+                                    "server",
+                                    "count"
+                                ]
+                            },
+                            "colour": {
+                                "kind": "colour",
+                                "default": "#a03058"
+                            },
+                            "url": {
+                                "kind": "url",
+                                "max": 256,
+                                "default": ""
+                            },
+                            "author": {
+                                "kind": "text",
+                                "max": 100,
+                                "default": ""
+                            },
+                            "image": {
+                                "kind": "url",
+                                "max": 256,
+                                "default": ""
+                            },
+                            "thumbnail": {
+                                "kind": "url",
+                                "max": 256,
+                                "default": ""
+                            },
+                            "footer": {
+                                "kind": "text",
+                                "max": 200,
+                                "default": ""
+                            },
+                            "fields": {
+                                "kind": "list",
+                                "max": 25,
+                                "default": [],
+                                "fields": {
+                                    "name": {
+                                        "kind": "text",
+                                        "max": 100,
+                                        "default": "",
+                                        "must": true
+                                    },
+                                    "value": {
+                                        "kind": "long",
+                                        "max": 1000,
+                                        "default": "",
+                                        "must": true
+                                    },
+                                    "inline": {
+                                        "kind": "switch",
+                                        "default": false
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "layout": {
+                        "kind": "list",
+                        "max": 10,
+                        "default": [],
+                        "fields": {
+                            "kind": {
+                                "kind": "choice",
+                                "choices": [
+                                    "text",
+                                    "section",
+                                    "image",
+                                    "line"
+                                ],
+                                "default": "text"
+                            },
+                            "text": {
+                                "kind": "long",
+                                "max": 1500,
+                                "default": "",
+                                "when": "kind:text|section"
+                            },
+                            "image": {
+                                "kind": "url",
+                                "max": 256,
+                                "default": "",
+                                "when": "kind:section|image"
+                            }
+                        }
+                    },
+                    "accent": {
+                        "kind": "colour",
+                        "default": "#a03058",
+                        "when": "layout"
+                    },
+                    "buttons": {
+                        "kind": "list",
+                        "max": 20,
+                        "default": [],
+                        "id": true,
+                        "fields": {
+                            "label": {
+                                "kind": "text",
+                                "max": 80,
+                                "default": "",
+                                "must": true
+                            },
+                            "emoji": {
+                                "kind": "text",
+                                "max": 32,
+                                "default": ""
+                            },
+                            "style": {
+                                "kind": "choice",
+                                "choices": [
+                                    "Primary",
+                                    "Secondary",
+                                    "Success",
+                                    "Danger"
+                                ],
+                                "default": "Secondary"
+                            },
+                            "do": {
+                                "kind": "choice",
+                                "choices": [
+                                    "message",
+                                    "role",
+                                    "form",
+                                    "link"
+                                ],
+                                "default": "message"
+                            },
+                            "url": {
+                                "kind": "url",
+                                "max": 256,
+                                "default": "",
+                                "must": true,
+                                "when": "do:link"
+                            },
+                            "message": {
+                                "kind": "pick",
+                                "of": "messages",
+                                "default": "",
+                                "must": true,
+                                "when": "do:message"
+                            },
+                            "form": {
+                                "kind": "pick",
+                                "of": "forms",
+                                "default": "",
+                                "must": true,
+                                "when": "do:form"
+                            },
+                            "role": {
+                                "kind": "role",
+                                "default": "",
+                                "must": true,
+                                "when": "do:role",
+                                "needs": {
+                                    "rights": [
+                                        "AssignRoles"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "menu": {
+                        "kind": "list",
+                        "max": 25,
+                        "default": [],
+                        "id": true,
+                        "fields": {
+                            "label": {
+                                "kind": "text",
+                                "max": 100,
+                                "default": "",
+                                "must": true
+                            },
+                            "about": {
+                                "kind": "text",
+                                "max": 100,
+                                "default": ""
+                            },
+                            "emoji": {
+                                "kind": "text",
+                                "max": 32,
+                                "default": ""
+                            },
+                            "do": {
+                                "kind": "choice",
+                                "choices": [
+                                    "message",
+                                    "role",
+                                    "form"
+                                ],
+                                "default": "message"
+                            },
+                            "message": {
+                                "kind": "pick",
+                                "of": "messages",
+                                "default": "",
+                                "must": true,
+                                "when": "do:message"
+                            },
+                            "form": {
+                                "kind": "pick",
+                                "of": "forms",
+                                "default": "",
+                                "must": true,
+                                "when": "do:form"
+                            },
+                            "role": {
+                                "kind": "role",
+                                "default": "",
+                                "must": true,
+                                "when": "do:role",
+                                "needs": {
+                                    "rights": [
+                                        "AssignRoles"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "menu_hint": {
+                        "kind": "text",
+                        "max": 150,
+                        "default": "",
+                        "when": "menu"
+                    }
+                }
+            },
+            "forms": {
+                "kind": "list",
+                "max": 25,
+                "default": [],
+                "id": true,
+                "fields": {
+                    "name": {
+                        "kind": "text",
+                        "max": 60,
+                        "default": "",
+                        "must": true
+                    },
+                    "title": {
+                        "kind": "text",
+                        "max": 45,
+                        "default": ""
+                    },
+                    "questions": {
+                        "kind": "list",
+                        "max": 5,
+                        "default": [],
+                        "must": true,
+                        "fields": {
+                            "label": {
+                                "kind": "text",
+                                "max": 45,
+                                "default": "",
+                                "must": true
+                            },
+                            "long": {
+                                "kind": "switch",
+                                "default": false
+                            },
+                            "must": {
+                                "kind": "switch",
+                                "default": true
+                            }
+                        }
+                    },
+                    "room": {
+                        "kind": "room",
+                        "default": "",
+                        "must": true
+                    },
+                    "thanks": {
+                        "kind": "text",
+                        "max": 300,
+                        "default": "",
+                        "names": [
+                            "user",
+                            "name",
+                            "server",
+                            "count"
+                        ]
+                    }
+                }
+            },
+            "commands": {
+                "kind": "list",
+                "max": 50,
+                "default": [],
+                "id": true,
+                "fields": {
+                    "name": {
+                        "kind": "slug",
+                        "max": 32,
+                        "default": "",
+                        "must": true
+                    },
+                    "about": {
+                        "kind": "text",
+                        "max": 100,
+                        "default": "",
+                        "must": true
+                    },
+                    "rights": {
+                        "kind": "choice",
+                        "choices": [
+                            "everyone",
+                            "ManageMessages",
+                            "ModerateMembers",
+                            "KickMembers",
+                            "BanMembers",
+                            "AssignRoles",
+                            "ManageChannels",
+                            "ManageGuild"
+                        ],
+                        "default": "everyone"
+                    },
+                    "do": {
+                        "kind": "choice",
+                        "choices": [
+                            "text",
+                            "message",
+                            "form",
+                            "role"
+                        ],
+                        "default": "text"
+                    },
+                    "text": {
+                        "kind": "long",
+                        "max": 1500,
+                        "default": "",
+                        "names": [
+                            "user",
+                            "name",
+                            "server",
+                            "count"
+                        ],
+                        "when": "do:text"
+                    },
+                    "message": {
+                        "kind": "pick",
+                        "of": "messages",
+                        "default": "",
+                        "must": true,
+                        "when": "do:message"
+                    },
+                    "form": {
+                        "kind": "pick",
+                        "of": "forms",
+                        "default": "",
+                        "must": true,
+                        "when": "do:form"
+                    },
+                    "role": {
+                        "kind": "role",
+                        "default": "",
+                        "must": true,
+                        "when": "do:role",
+                        "needs": {
+                            "rights": [
+                                "AssignRoles"
+                            ]
+                        }
+                    },
+                    "private": {
+                        "kind": "switch",
+                        "default": false,
+                        "when": "do:text|message"
+                    },
+                    "options": {
+                        "kind": "list",
+                        "max": 10,
+                        "default": [],
+                        "fields": {
+                            "name": {
+                                "kind": "slug",
+                                "max": 32,
+                                "default": "",
+                                "must": true
+                            },
+                            "about": {
+                                "kind": "text",
+                                "max": 100,
+                                "default": "",
+                                "must": true
+                            },
+                            "kind": {
+                                "kind": "choice",
+                                "choices": [
+                                    "String",
+                                    "Integer",
+                                    "Number",
+                                    "Boolean",
+                                    "User",
+                                    "Role",
+                                    "Channel"
+                                ],
+                                "default": "String"
+                            },
+                            "choices": {
+                                "kind": "words",
+                                "max": 25,
+                                "default": [],
+                                "when": "kind:String"
+                            },
+                            "must": {
+                                "kind": "switch",
+                                "default": false
+                            }
+                        }
+                    },
+                    "texts": {
+                        "kind": "list",
+                        "max": 6,
+                        "default": [],
+                        "fields": {
+                            "language": {
+                                "kind": "choice",
+                                "choices": [
+                                    "ar",
+                                    "de",
+                                    "fr",
+                                    "es",
+                                    "ru",
+                                    "zh-Hans"
+                                ],
+                                "default": "ar"
+                            },
+                            "name": {
+                                "kind": "slug",
+                                "max": 32,
+                                "default": ""
+                            },
+                            "about": {
+                                "kind": "text",
+                                "max": 100,
+                                "default": ""
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

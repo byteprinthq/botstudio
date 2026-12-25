@@ -1,0 +1,73 @@
+{
+    "_comment": "Made by Zrzur for people who build and host bots for Zrzur. The bot in it is under the MIT License. Built from github.com/byteprinthq, extension Bot Studio.",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-25T00:00:00+00:00",
+    "name": "Zrzur Bot (Python)",
+    "author": "eggs@zrzur.com",
+    "description": "A small bot for Zrzur in Python, with commands and a welcome to begin with. It needs no packages. There is no official library for Python yet; the client that comes with it is short and readable.",
+    "features": [],
+    "docker_images": {
+        "Python 3.13": "ghcr.io/pterodactyl/yolks:python_3.13",
+        "Python 3.12": "ghcr.io/pterodactyl/yolks:python_3.12"
+    },
+    "file_denylist": [],
+    "startup": "if [ requirements.txt -nt .local/installed ]; then python -m pip install --user --disable-pip-version-check -r requirements.txt && touch .local/installed; fi; exec python -u {{BOT_FILE}}",
+    "config": {
+        "files": "{}",
+        "startup": "{\"done\": [\" is online in \", \"Logged in as \", \"ready as \"]}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/ash\n# Puts a working bot for Zrzur into the server.\n# Files that are there already stay as they are. When the server has a bot of its own, nothing is added.\nset -e\nmkdir -p /mnt/server\ncd /mnt/server\nif [ -e bot.py ] || [ -e package.json ] || [ -e requirements.txt ]; then\n    [ -e zrzur.py ] || { echo \"There is a bot here already. Nothing was changed.\"; exit 0; }\nfi\nnew=$(mktemp -d)\n# The text at the end is the bot itself: a packed folder with readable files. Look into it with: base64 -d | tar -tJ\nbase64 -d <<'BOT' | tar -xJ -C \"$new\"\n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\nBOT\n( cd \"$new\" && find . -type f ) | while read -r file; do\n    [ -e \"$file\" ] && continue\n    mkdir -p \"$(dirname \"$file\")\"\n    cp \"$new/$file\" \"$file\"\ndone\nrm -rf \"$new\"\necho \"The bot is ready. It needs its token, then start it.\"\n",
+            "container": "ghcr.io/pterodactyl/installers:alpine",
+            "entrypoint": "ash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Bot token",
+            "description": "Made at developers.zrzur.com. Whoever has it is the bot, so it is shown to nobody. Bot Studio fills it in; without Bot Studio an administrator does, or the owner of the server writes it into the file .env.",
+            "env_variable": "ZRZUR_BOT_TOKEN",
+            "default_value": "",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "nullable|string|max:256",
+            "field_type": "text"
+        },
+        {
+            "name": "Address of Zrzur",
+            "description": "Only another one for a Zrzur of your own.",
+            "env_variable": "ZRZUR_API_URL",
+            "default_value": "https://api.zrzur.com",
+            "user_viewable": true,
+            "user_editable": false,
+            "rules": "required|url|max:200",
+            "field_type": "text"
+        },
+        {
+            "name": "Address for events",
+            "description": "Only another one for a Zrzur of your own.",
+            "env_variable": "ZRZUR_WS_URL",
+            "default_value": "wss://events.zrzur.com",
+            "user_viewable": true,
+            "user_editable": false,
+            "rules": "required|string|regex:/^wss?:\\/\\/[^\\s\"']+$/|max:200",
+            "field_type": "text"
+        },
+        {
+            "name": "Start file",
+            "description": "The file the bot begins with.",
+            "env_variable": "BOT_FILE",
+            "default_value": "bot.py",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|regex:/^(?!\\/)(?!.*\\.\\.)[\\w.\\/-]+\\.py$/|max:100",
+            "field_type": "text"
+        }
+    ]
+}

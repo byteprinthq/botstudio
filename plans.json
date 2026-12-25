@@ -1,0 +1,3 @@
+{ "version": 1, "games": ["bot"], "closing": "stays",
+  "limits": {
+    "modules": { "type": "number", "min": 0, "max": 100, "default": 100, "unit": "" } } }

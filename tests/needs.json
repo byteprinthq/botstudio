@@ -1,0 +1,10 @@
+[
+  { "modules": {}, "rights": ["ViewChannel", "SendMessages"], "intents": [], "number": "5242880" },
+  { "modules": { "welcome": { "on": true } }, "rights": ["ViewChannel", "SendMessages"], "intents": ["GuildMembers"], "number": "5242880" },
+  { "modules": { "moderation": { "on": true }, "polls": { "on": false } }, "rights": ["ViewChannel", "SendMessages", "ReadMessageHistory", "ModerateMembers", "KickMembers", "BanMembers", "ManageMessages"], "intents": [], "number": "15729088" },
+  { "modules": { "polls": { "on": true } }, "rights": ["ViewChannel", "SendMessages", "EmbedLinks", "CreatePolls"], "intents": [], "number": "1125899979194368" },
+  { "modules": { "faq": { "on": true, "listen": true } }, "rights": ["ViewChannel", "SendMessages", "EmbedLinks"], "intents": ["MessageContent"], "number": "72351744" },
+  { "modules": { "tickets": { "on": true, "team": "01J00000000000000000000000" } }, "rights": ["ViewChannel", "SendMessages", "ReadMessageHistory", "EmbedLinks", "ManageChannels", "ManagePermissions", "MentionRoles"], "intents": [], "number": "274952355845" },
+  { "modules": { "own": { "on": true, "messages": [{ "buttons": [{ "do": "role", "role": "01J00000000000000000000000" }] }], "commands": [{ "do": "text", "role": "01J00000000000000000000000" }] } }, "rights": ["ViewChannel", "SendMessages", "EmbedLinks", "AssignRoles"], "intents": [], "number": "72352256" },
+  { "modules": { "own": { "on": true, "commands": [{ "do": "text", "role": "01J00000000000000000000000" }] } }, "rights": ["ViewChannel", "SendMessages", "EmbedLinks"], "intents": [], "number": "72351744" }
+]

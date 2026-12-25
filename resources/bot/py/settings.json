@@ -1,0 +1,7 @@
+{
+    "welcome": {
+        "on": false,
+        "room": "",
+        "text": "Welcome {user} to {server}!"
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "botstudio",
+  "name": "Bot Studio",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Build and host bots for Zrzur: from the token to online in a few steps, ready modules with forms, and every error in plain words.",
+  "keywords": ["zrzur", "bot", "bots", "hosting", "commands", "moderation", "welcome", "tickets"],
+  "provider": "BotStudio\\BotStudioProvider",
+  "autoload": { "BotStudio\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.4", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "botsx",
+    "screens": [
+      { "id": "main", "area": "server", "path": "botstudio", "permission": ["ext.botstudio.view"], "when": { "runtime": true }, "nav": { "label": "Bot", "icon": "blocks", "order": 11 } },
+      { "id": "host", "area": "admin", "path": "botstudio", "when": { "runtime": true }, "nav": { "label": "Bot Studio", "icon": "blocks", "order": 60 } }
+    ]
+  }
+}

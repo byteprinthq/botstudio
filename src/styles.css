@@ -1,0 +1,705 @@
+/* Your classes start with botsx: so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(botsx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(botsx);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* The panel writes buttons, labels and titles in capitals. Ours are plain. */
+:is(.botsx-page, .botsx-ask) :is(h1, h2, h3, p, span, div, label, legend, button, a, dt, dd),
+.botsx-title,
+[role='dialog']:has(.botsx-ask) button {
+    text-transform: none;
+    letter-spacing: normal;
+}
+:is(.botsx-page, .botsx-ask) {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--foreground);
+}
+.botsx-page > * + * {
+    margin-block-start: 20px;
+}
+.botsx-title {
+    display: block;
+}
+:is(.botsx-ask, .botsx-title)[dir='rtl'] {
+    text-align: right;
+}
+/* Every kind of field looks the same, on a card and in a dialog. */
+:is(.botsx-page, .botsx-ask) {
+    --input: var(--background);
+    --input-border: var(--border);
+}
+.botsx-ask {
+    max-height: min(64vh, 640px);
+    overflow-y: auto;
+    padding: 2px;
+}
+.botsx-ask > * + * {
+    margin-block-start: 18px;
+}
+@media (min-width: 640px) {
+    .botsx-ask[data-wide] {
+        width: 34rem;
+        max-width: 100%;
+    }
+}
+/* The panel gives a number field two borders, one around the other. */
+:is(.botsx-page, .botsx-ask) [data-ui='number-input'][data-part='root'] {
+    border-width: 0;
+}
+/* The sign that closes a dialog stands free, without a tile. */
+[role='dialog']:has(.botsx-ask) > div:last-child > button {
+    border-color: transparent;
+    background: transparent;
+}
+/* The panel's own quiet colour is too faint on a card in its stock theme. */
+.botsx-quiet {
+    font-size: 14px;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--foreground) 76%, transparent);
+    overflow-wrap: anywhere;
+}
+.botsx-wrong {
+    font-size: 14px;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--destructive) 55%, var(--foreground));
+}
+.botsx-strong {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.botsx-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.botsx-wait {
+    padding-block: 40px;
+}
+.botsx-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 4px;
+    background: #3fb950;
+}
+.botsx-dot[data-tone='wait'] {
+    background: #d9a21b;
+}
+.botsx-dot[data-tone='bad'] {
+    background: #e5534b;
+}
+.botsx-dot[data-tone='quiet'] {
+    border: 1.5px solid color-mix(in srgb, var(--foreground) 60%, transparent);
+    background: none;
+}
+
+/* Boxes */
+.botsx-box {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+.botsx-box > * + * {
+    margin-block-start: 14px;
+}
+.botsx-box > :is(h2, h3) {
+    font-size: 16px;
+    font-weight: 600;
+}
+.botsx-empty {
+    padding-block: 34px;
+    text-align: center;
+}
+.botsx-empty > * + * {
+    margin-block-start: 8px;
+}
+.botsx-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+.botsx-line > * + *,
+.botsx-buttons > * + * {
+    margin-block-start: 0;
+}
+.botsx-state {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.botsx-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.botsx-stack > * + * {
+    margin-block-start: 16px;
+}
+/* Tabs */
+.botsx-tabs {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+}
+.botsx-tab {
+    flex: none;
+    min-height: 42px;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--foreground) 80%, transparent);
+    cursor: pointer;
+    transition: color 140ms ease-out, border-color 140ms ease-out;
+}
+.botsx-tab:hover,
+.botsx-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.botsx-tab[aria-selected='true'] {
+    border-color: var(--primary);
+}
+.botsx-tab:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+.botsx-count {
+    margin-inline-start: 6px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+/* Fields */
+.botsx-field > .botsx-label {
+    display: block;
+    margin-block-end: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.botsx-field > :is(.botsx-quiet, .botsx-wrong) {
+    margin-block-start: 6px;
+    font-size: 13px;
+}
+.botsx-fields {
+    display: grid;
+    gap: 14px;
+}
+@media (min-width: 560px) {
+    .botsx-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .botsx-fields[data-three] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+.botsx-tick {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 40px;
+    padding-block: 9px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    cursor: pointer;
+}
+.botsx-tick > :first-child {
+    margin-block-start: 3px;
+}
+.botsx-tick > span:last-child {
+    min-width: 0;
+    flex: 1;
+}
+.botsx-choices {
+    display: grid;
+    gap: 8px;
+}
+@media (min-width: 520px) {
+    .botsx-choices[data-columns] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.botsx-choices[data-columns] > .botsx-choice {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+.botsx-choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, transform 120ms ease-out;
+}
+.botsx-choice:hover {
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+}
+.botsx-choice:active {
+    transform: scale(0.99);
+}
+.botsx-choice[data-on] {
+    border-color: var(--primary);
+}
+.botsx-choice:has(:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.botsx-fold > summary {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+.botsx-fold > summary::-webkit-details-marker {
+    display: none;
+}
+.botsx-fold > summary::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-inline-start: 10px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 160ms ease-out;
+}
+.botsx-fold[open] > summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+.botsx-fold > :not(summary) {
+    margin-block-start: 12px;
+}
+.botsx-fold > :not(summary) > * + * {
+    margin-block-start: 16px;
+}
+.botsx-fields > *,
+.botsx-fold .botsx-fields > * {
+    margin-block-start: 0;
+}
+
+/* A bill */
+.botsx-bill > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 16px;
+    padding-block: 8px;
+    font-size: 14px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+.botsx-bill > div:last-child {
+    border-bottom: 0;
+}
+.botsx-bill > div[data-strong] {
+    font-size: 16px;
+    font-weight: 600;
+}
+.botsx-bill dt {
+    overflow-wrap: anywhere;
+}
+.botsx-bill dd {
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+/* The cards of templates */
+.botsx-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+    gap: 16px;
+}
+.botsx-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+    transition: border-color 160ms ease-out;
+    animation: botsx-in 180ms ease-out backwards;
+}
+.botsx-card:hover {
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+}
+.botsx-card > img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border);
+}
+.botsx-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+}
+.botsx-card h2 {
+    font-size: 18px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.botsx-card-end {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-block-start: auto;
+    padding-block-start: 4px;
+}
+.botsx-card-end button {
+    width: 100%;
+    justify-content: center;
+}
+/* Lists */
+.botsx-list {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    overflow: hidden;
+}
+.botsx-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    width: 100%;
+    min-height: 58px;
+    padding: 10px 16px;
+    text-align: start;
+    font-size: 14px;
+}
+.botsx-row + .botsx-row,
+li + li > .botsx-row {
+    border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+button.botsx-row {
+    cursor: pointer;
+    transition: background-color 140ms ease-out;
+}
+button.botsx-row:hover {
+    background: color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+button.botsx-row:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+.botsx-row > :first-child {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+.botsx-row .botsx-quiet {
+    font-size: 13px;
+}
+.botsx-link {
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.botsx-link:hover {
+    text-decoration: underline;
+}
+.botsx-thumb {
+    width: 120px;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.botsx-scroll {
+    max-height: 250px;
+    overflow-y: auto;
+}
+.botsx-save {
+    position: sticky;
+    inset-block-end: 12px;
+    z-index: 5;
+}
+
+@media (pointer: coarse), (max-width: 47.99rem) {
+    :is(.botsx-page, .botsx-ask) button:not([role='switch'], [role='checkbox']) {
+        min-height: 40px;
+    }
+}
+.botsx-in {
+    animation: botsx-in 180ms ease-out;
+}
+.botsx-in > * + * {
+    margin-block-start: 16px;
+}
+@keyframes botsx-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.botsx-page, .botsx-ask) * {
+        animation: none;
+        transition: none;
+    }
+}
+/* A question instead of the buttons, before something written is lost. */
+.botsx-leave {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    font-size: 14px;
+}
+.botsx-leave > .botsx-buttons {
+    margin-inline-start: auto;
+}
+
+.botsx-bar {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--foreground) 12%, transparent);
+}
+.botsx-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--primary);
+    transition: inline-size 400ms ease-out;
+}
+.botsx-tick[data-off] {
+    cursor: default;
+    opacity: 0.6;
+}
+
+/* Files, folder by folder */
+.botsx-files {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.botsx-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 4px 12px;
+    padding-inline-start: calc(12px + var(--deep, 0) * 20px);
+    font-size: 14px;
+}
+.botsx-file + .botsx-file {
+    border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+}
+.botsx-file > .botsx-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: start;
+}
+.botsx-file > button.botsx-name {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+}
+.botsx-file > button.botsx-name::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg);
+    transition: transform 140ms ease-out;
+}
+[dir='rtl'] .botsx-file > button.botsx-name::before {
+    transform: rotate(135deg);
+}
+.botsx-file > button.botsx-name[aria-expanded='true']::before {
+    transform: rotate(45deg);
+}
+.botsx-file > button.botsx-name:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+    border-radius: 4px;
+}
+.botsx-file > .botsx-quiet {
+    flex: none;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.botsx-file[data-out] > .botsx-name {
+    color: color-mix(in srgb, var(--foreground) 62%, transparent);
+}
+.botsx-find {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 210px);
+    gap: 6px 14px;
+    align-items: center;
+    padding-block: 10px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+.botsx-find:last-child {
+    border-bottom: 0;
+}
+@media (max-width: 559px) {
+    .botsx-find {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.botsx-paths {
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+.botsx-paths > li {
+    direction: ltr;
+    text-align: start;
+}
+[dir='rtl'] .botsx-paths > li {
+    text-align: right;
+}
+/* Values for many servers at once */
+.botsx-table {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.botsx-table table {
+    border-collapse: collapse;
+    font-size: 14px;
+}
+.botsx-table :is(th, td) {
+    min-width: 150px;
+    padding: 6px;
+    text-align: start;
+    vertical-align: top;
+}
+.botsx-table th {
+    padding: 10px 8px 4px;
+    font-weight: 500;
+}
+.botsx-table :is(th, td):first-child {
+    min-width: 34px;
+    padding-inline-start: 12px;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Bot Studio */
+.botsx-small { font-size: 14px; }
+.botsx-grow { flex: 1 1 16rem; min-width: 0; }
+.botsx-stack > * + * { margin-block-start: 16px; }
+.botsx-ask-title { font-size: 20px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.botsx-ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; width: 100%; }
+.botsx-steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; font-size: 13px; }
+.botsx-steps li { margin: 0; padding-block-start: 8px; border-block-start: 3px solid var(--border); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: color-mix(in srgb, var(--foreground) 76%, transparent); transition: border-color 160ms ease-out; }
+.botsx-steps li[data-done] { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }
+.botsx-steps li[aria-current] { border-color: var(--primary); color: var(--foreground); }
+.botsx-how { display: grid; gap: 8px; padding-inline-start: 1.4rem; list-style: decimal; font-size: 14px; }
+.botsx-how > * + * { margin: 0; }
+.botsx-anchor { display: inline-flex; align-items: center; min-height: 40px; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+.botsx-how .botsx-anchor { min-height: 0; }
+.botsx-profile, .botsx-who { display: flex; align-items: center; gap: 16px; }
+.botsx-profile { align-items: flex-start; }
+.botsx-profile > .botsx-fields { flex: 1; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.botsx-face { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border: 1px solid var(--border); border-radius: 14px; object-fit: cover; font-size: 22px; font-weight: 600; }
+.botsx-invite { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; }
+.botsx-invite > bdi { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; }
+.botsx-invite .botsx-buttons { gap: 16px; }
+.botsx-note { padding: 12px 14px; border: 1px solid var(--border); border-inline-start: 3px solid #d9a21b; border-radius: 10px; background: var(--card); font-size: 14px; }
+.botsx-note[data-bad] { border-inline-start-color: #e5534b; }
+.botsx-code { display: block; margin-block-start: 4px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; text-align: left; overflow-wrap: anywhere; color: color-mix(in srgb, var(--foreground) 76%, transparent); }
+.botsx-halves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 16px; align-items: start; }
+.botsx-halves > * + * { margin: 0; }
+.botsx-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 14px; }
+.botsx-columns > * + * { margin: 0; }
+.botsx-lines > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin: 0; padding-block: 9px; font-size: 14px; overflow-wrap: anywhere; }
+.botsx-lines > li + li { border-block-start: 1px solid color-mix(in srgb, var(--border) 65%, transparent); }
+.botsx-entry { padding: 14px; border: 1px solid var(--border); border-radius: 10px; }
+.botsx-entry > * + * { margin-block-start: 14px; }
+.botsx-bare { min-width: 0; margin-inline: 0; margin-block-end: 0; padding: 0; border: 0; }
+.botsx-fields > [data-full] { grid-column: 1 / -1; }
+.botsx-colour { width: 64px; height: 40px; padding: 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); cursor: pointer; }
+.botsx-savebar { position: sticky; inset-block-end: 12px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--card-foreground); font-size: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); }
+.botsx-savebar > * { margin: 0; }
+:is(.botsx-page, .botsx-ask) :is(button, input, textarea, summary) { min-height: 40px; }
+:is(.botsx-page, .botsx-ask) :is([role='switch'], [role='radio']) { min-height: 0; }
+.botsx-hidden { min-height: 0 !important; }
+
+/* Messages as Zrzur shows them */
+.botsx-beside { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.botsx-beside > * + * { margin: 0; }
+.botsx-stay { position: sticky; inset-block-start: 16px; }
+@media (max-width: 1100px) {
+    .botsx-beside { grid-template-columns: minmax(0, 1fr); }
+    .botsx-stay { position: static; }
+}
+.botsx-say { display: grid; gap: 8px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.botsx-say > * + *, .botsx-say-card > * + *, .botsx-say-card-text > * + * { margin: 0; }
+.botsx-say-who { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; }
+.botsx-say :is(.botsx-say-line, .botsx-say-item, .botsx-say-head, .botsx-say-cite) { display: block; }
+.botsx-say-head { font-weight: 600; }
+.botsx-say-head[data-size='1'] { font-size: 20px; }
+.botsx-say-head[data-size='2'] { font-size: 17px; }
+.botsx-say-item { display: list-item !important; margin-inline-start: 1.3rem; list-style: disc; }
+.botsx-say-cite { padding-inline-start: 10px; border-inline-start: 2px solid var(--border); }
+.botsx-say-link { text-decoration: underline; text-underline-offset: 3px; }
+.botsx-say-name { color: var(--primary); font-weight: 500; }
+.botsx-say code:not(.botsx-code) { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+.botsx-say-card { display: flex; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-inline-start: 3px solid var(--border); border-radius: 10px; }
+.botsx-say-card[data-stack] { flex-direction: column; }
+.botsx-say-card-text { display: grid; gap: 8px; flex: 1; min-width: 0; align-content: start; }
+.botsx-say-card [data-link] { text-decoration: underline; text-underline-offset: 3px; }
+.botsx-say-fields { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.botsx-say-fields > div { flex: 1 1 100%; margin: 0; }
+.botsx-say-fields > [data-inline] { flex: 0 1 auto; min-width: 28%; }
+.botsx-say-fields dt { font-weight: 600; }
+.botsx-say-picture { max-width: 100%; max-height: 260px; border-radius: 8px; }
+.botsx-say-picture[data-small] { width: 72px; height: 72px; flex: none; object-fit: cover; }
+.botsx-say-section { display: flex; gap: 12px; justify-content: space-between; }
+.botsx-say-rule { border: 0; border-block-start: 1px solid var(--border); }
+.botsx-say-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.botsx-say-row > * + * { margin: 0; }
+.botsx-say-button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-weight: 500; transition: border-color 140ms ease-out, transform 140ms ease-out; }
+.botsx-say-button[data-style='Primary'] { border-color: var(--primary); }
+.botsx-say-button[data-style='Success'] { border-color: #2f9e64; }
+.botsx-say-button[data-style='Danger'] { border-color: #e5534b; }
+button.botsx-say-button:not(:disabled) { cursor: pointer; }
+button.botsx-say-button:not(:disabled):active { transform: scale(0.98); }
+.botsx-say-button:focus-visible, .botsx-say-menu:focus-visible, .botsx-pre:focus-visible, .botsx-talk:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.botsx-say-menu { min-height: 40px; width: 100%; max-width: 26rem; padding-inline: 12px 32px; border: 1px solid var(--border); border-radius: 8px; background-color: var(--background); color: var(--foreground); font-size: 14px; }
+.botsx-talk { display: grid; align-content: start; gap: 18px; min-height: 240px; max-height: 460px; overflow-y: auto; padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--background); }
+.botsx-talk > * + * { margin: 0; }
+.botsx-write { display: flex; gap: 8px; }
+.botsx-write > :first-child { flex: 1; min-width: 0; }
+.botsx-write > * + * { margin: 0; }
+.botsx-pre { max-height: 380px; overflow: auto; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--background); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5; text-align: left; white-space: pre; }
+.botsx-whole { flex: 1 0 100%; display: grid; gap: 10px; min-width: 0; }
+.botsx-whole > * + * { margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .botsx-say-button { transition: none; }
+}
+.botsx-scroll { overflow-x: auto; }
+.botsx-limits { width: 100%; font-size: 14px; border-collapse: collapse; }
+.botsx-limits :is(th, td) { padding: 9px 16px 9px 0; text-align: start; }
+.botsx-limits thead th { font-size: 13px; font-weight: 500; color: color-mix(in srgb, var(--foreground) 76%, transparent); }
+.botsx-limits tbody th { font-weight: 500; }
+.botsx-limits tbody tr { border-block-start: 1px solid color-mix(in srgb, var(--border) 65%, transparent); }
