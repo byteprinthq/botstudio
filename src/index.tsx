@@ -2,12 +2,13 @@ import './styles.css';
 import { definePterodactylExtension, http, useCurrentUser } from '@pterodactyl/sdk';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useOpen, useSaid } from './plans';
+import { named } from './named';
 
 export default definePterodactylExtension({
     setup({ screens }) {
         // Only administrators get an answer from it, so nobody else is offered the page.
-        screens.register('host', () => import('./Host'), { visible: () => useCurrentUser().rootAdmin });
-        screens.register('main', () => import('./Page'), {
+        screens.register('host', named(() => import('./Host')), { visible: () => useCurrentUser().rootAdmin });
+        screens.register('main', named(() => import('./Page')), {
             // Only for servers whose egg runs a bot for Zrzur.
             visible: function useBotServer({ server }) {
                 const open = useOpen('botstudio', server);

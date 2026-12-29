@@ -280,6 +280,8 @@ if ($json('eggs.1.egg') === null) {
     $is('one egg, with its tag', [1, ['bot'], 'Zrzur Bot (Python)'], [$new->count(), $new->first()?->tagSlugs(), $new->first()?->name]);
     $is('not twice', [409, 'egg_there'], [$eggs($admin, 'POST', '/python'), $why()]);
     $new->first()->forceFill(['script_install' => 'echo old', 'name' => 'Mine'])->save();
+    $is('one that does not bring our bot is not ours', [200, null], [$eggs($admin, 'GET'), $json('eggs.1.egg')]);
+    $new->first()->forceFill(['script_install' => "cat > bot.py <<'BOT'\nold\nBOT"])->save();
     $is('an older one is seen', [200, true], [$eggs($admin, 'GET'), $json('eggs.1.old')]);
     $is('its install step is renewed, its name stays', [200, false, 'Mine'], [$eggs($admin, 'PUT', '/python'), $json('eggs.1.old'), $json('eggs.1.name')]);
     foreach ($new as $egg) {

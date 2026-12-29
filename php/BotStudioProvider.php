@@ -14,6 +14,7 @@ final class BotStudioProvider extends ExtensionProvider
 {
     public function boot(): void
     {
+        Named::orStop($this->id(), $this->extensionPath());
         $this->loadExtensionTranslations();
         $this->loadExtensionMigrations();
         // The activity log of the panel only reads its own language files. This adds ours: resources/activity/<language>/activity.php.

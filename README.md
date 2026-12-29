@@ -2,7 +2,7 @@
 
 Build and host bots for [Zrzur](https://zrzur.com) on your panel: from the token to online in a few steps, and most of it without code.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The page of a bot with its state, its Zrzur servers and what it does](art/page.webp)
 
@@ -81,19 +81,19 @@ The files in the folder `data`, to look at and to download.
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/botstudio/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/botstudio/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/botstudio
+    blx install https://github.com/bloxent/botstudio
 
 Then open "Bot Studio" in the admin menu and put in the eggs. A server made from one of them has "Bot" in its menu.
 
-The eggs also work without Byteprint: import a file from `eggs/` into any Pterodactyl panel. The bot is then set up by its file `settings.json`.
+The eggs also work without Bloxent: import a file from `eggs/` into any Pterodactyl panel. The bot is then set up by its file `settings.json`.
 
 | Egg | What is in it | Suggested limits |
 |---|---|---|
@@ -160,7 +160,7 @@ The ready bot is plain JavaScript. Put commands into `commands/`, one file each.
 
 Servers, bots and their files stay as they are when you remove the extension:
 
-    byp remove botstudio
+    blx remove botstudio
 
 Its table `botsx_bots` (the name and picture of each bot) stays in the database, and is used again when you install it again.
 
@@ -178,7 +178,7 @@ node tests/host.mjs                                      # the page for the owne
 
 ## Help
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -192,3 +192,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.

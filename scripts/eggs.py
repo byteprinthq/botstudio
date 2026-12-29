@@ -87,7 +87,7 @@ SHARED = [
 
 def egg(name, description, images, startup, script, container, main, rule):
     return {
-        "_comment": "Made by Zrzur for people who build and host bots for Zrzur. The bot in it is under the MIT License. Built from github.com/byteprinthq, extension Bot Studio.",
+        "_comment": "Made by Zrzur for people who build and host bots for Zrzur. The bot in it is under the MIT License. Built from github.com/bloxent, extension Bot Studio.",
         "meta": {"version": "PTDL_v2", "update_url": None},
         "exported_at": "2026-12-25T00:00:00+00:00",
         "name": name,

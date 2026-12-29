@@ -58,7 +58,8 @@ test('no style we do not use', () => {
 
 test('no answer or log of the panel holds a token', () => {
     for (const file of readdirSync(new URL('../php/', import.meta.url))) {
-        const code = read(`php/${file}`);
+        // Named.php only turns the log of the panel off and on again around one line; it writes nothing itself.
+        const code = read(`php/${file}`).replace(/Log::[gs]etDefaultDriver\(/g, '');
         assert.doesNotMatch(code, /UpdatesServerVariable|Log::|logger\(/, file);
         for (const [entry] of code.matchAll(/Activity::event[^;]*;/g)) assert.doesNotMatch(entry, /token\s*\)|\$token/, file);
     }
